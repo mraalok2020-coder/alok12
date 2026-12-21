@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark brand-x">X</span>
+        <span class="brand-mark brand-o">O</span>
+        <h1>Tic-Tac-Toe</h1>
+      </div>
+      <div class="topbar-actions">
+        <button
+          id="sound-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle sound effects"
+          aria-pressed="true"
+          title="Sound On"
+        >
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle light or dark theme"
+          title="Switch theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Game settings">
+      <div class="segmented" role="group" aria-label="Game mode">
+        <button class="seg-btn active" type="button" data-mode="ai">vs Computer</button>
+        <button class="seg-btn" type="button" data-mode="pvp">2 Players</button>
+      </div>
+
+      <div id="ai-options" class="ai-options">
+        <div class="segmented compact" role="group" aria-label="Difficulty">
+          <button class="seg-btn" type="button" data-difficulty="easy">Easy</button>
+          <button class="seg-btn active" type="button" data-difficulty="medium">Medium</button>
+          <button class="seg-btn" type="button" data-difficulty="hard">Unbeatable</button>
+        </div>
+        <div class="segmented compact" role="group" aria-label="Play as">
+          <button class="seg-btn active" type="button" data-player="X">Play X</button>
+          <button class="seg-btn" type="button" data-player="O">Play O</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card score-x" id="card-x">
+        <span class="score-label" id="label-x">You (X)</span>
+        <span class="score-value" id="score-x">0</span>
+      </div>
+      <div class="score-card score-draw">
+        <span class="score-label">Draws</span>
+        <span class="score-value" id="score-draw">0</span>
+      </div>
+      <div class="score-card score-o" id="card-o">
+        <span class="score-label" id="label-o">Computer (O)</span>
+        <span class="score-value" id="score-o">0</span>
+      </div>
+    </section>
+
+    <div class="status-bar" role="status" aria-live="polite">
+      <span id="status-text">X's turn</span>
+    </div>
+
+    <section class="board-wrapper">
+      <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board">
+        <button class="cell" type="button" role="gridcell" data-index="0" aria-label="Row 1, Column 1, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="1" aria-label="Row 1, Column 2, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="2" aria-label="Row 1, Column 3, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="3" aria-label="Row 2, Column 1, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="4" aria-label="Row 2, Column 2, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="5" aria-label="Row 2, Column 3, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="6" aria-label="Row 3, Column 1, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="7" aria-label="Row 3, Column 2, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="8" aria-label="Row 3, Column 3, empty"></button>
+      </div>
+      <svg class="win-line-svg" viewBox="0 0 300 300" aria-hidden="true">
+        <line id="win-line" x1="0" y1="0" x2="0" y2="0"></line>
+      </svg>
+    </section>
+
+    <footer class="actions">
+      <button id="restart-btn" class="btn btn-primary" type="button">New Round</button>
+      <button id="reset-scores-btn" class="btn btn-ghost" type="button">Reset Scores</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
